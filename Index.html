@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>NeuroGest — Gestión Psicopedagógica</title>
+<meta name="description" content="Sistema integral de gestión psicopedagógica."/>
+<meta name="theme-color" content="#57349A"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="NeuroGest"/>
+<link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2357349A'/%3E%3Ctext x='96' y='118' font-family='-apple-system,sans-serif' font-size='76' font-weight='800' fill='white' text-anchor='middle'%3ENG%3C/text%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--v-deep:#57349A;--v-deep-h:#482882;--v-main:#8062C5;--lavender:#B8A4E4;--lavender-lt:#EDE7F8;--bg:#F8F7FB;--card:#FFF;--border:#EBE8F4;--border-soft:#F1EEF8;--text:#303044;--muted:#858397;--success:#35A879;--success-bg:#EAF7F1;--success-tx:#227150;--warning:#E5A44D;--warning-bg:#FDF4E7;--warning-tx:#9E651A;--danger:#D75C67;--danger-bg:#FBECEF;--danger-tx:#B03A45;--info-bg:#EEF7FF;--info-tx:#0F5D99;--radius:16px;--shadow:0 1px 4px rgba(48,48,68,.05);--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Manrope','Inter',sans-serif;margin:0;line-height:1.25}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+@media(max-width:767px){input,select,textarea{font-size:16px!important}}
+.app-shell{display:flex;min-height:100vh}
+.sidebar{width:256px;flex-shrink:0;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:40}
+.brand{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-soft)}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--v-deep);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.nav-list{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.nav-btn{width:100%;border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:12px;display:flex;align-items:center;gap:11px;font-weight:500;font-size:13.5px;cursor:pointer;text-align:left;transition:.15s}
+.nav-btn:hover{background:var(--bg);color:var(--text)}
+.nav-btn.active{background:var(--lavender-lt);color:var(--v-deep);font-weight:600}
+.nav-btn svg{width:17px;height:17px;flex-shrink:0}
+.sidebar-foot{padding:12px;border-top:1px solid var(--border-soft)}
+.user-pill{padding:8px 10px;border-radius:11px;font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:7px;background:var(--lavender-lt);color:var(--v-deep);margin-bottom:6px;overflow:hidden}
+.user-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.main-col{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{position:sticky;top:0;z-index:25;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:calc(10px + var(--safe-t)) 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.topbar-left{display:flex;align-items:center;gap:8px;flex:1;min-width:150px;max-width:400px}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.hamburger{display:none;border:0;background:transparent;padding:8px;border-radius:10px;color:var(--text);cursor:pointer}
+.center-select{border:1px solid #D5C7F2;background:rgba(237,231,248,.7);color:var(--v-deep);border-radius:11px;padding:7px 10px;font-weight:700;font-size:12.5px;cursor:pointer;max-width:155px}
+.icon-btn{position:relative;border:0;background:transparent;padding:8px;border-radius:11px;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn:hover{background:var(--bg)}
+.icon-btn.danger:hover{background:var(--danger-bg);color:var(--danger)}
+.icon-btn svg{width:17px;height:17px}
+.content{padding:20px;max-width:1280px;width:100%;margin:0 auto;flex:1}
+.bottom-nav{display:none}
+.backdrop{display:none;position:fixed;inset:0;background:rgba(48,48,68,.42);z-index:35}
+.backdrop.open{display:block}
+@media(max-width:1023px){.sidebar{position:fixed;left:0;top:0;transform:translateX(-105%);transition:transform .22s ease;padding-top:var(--safe-t)}.sidebar.open{transform:translateX(0)}.hamburger{display:inline-flex}.content{padding:14px 14px calc(82px + var(--safe-b))}.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + var(--safe-b))}.bnav-btn{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;padding:5px 2px;cursor:pointer}.bnav-btn.active{color:var(--v-deep)}.bnav-btn svg{width:19px;height:19px}}
+.page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.page-title{font-size:21px;font-weight:700}
+.page-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.card-tight{padding:14px}
+.grid{display:grid;gap:14px}
+.g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.g-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.g-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g-2,.g-3,.g-4{grid-template-columns:1fr}}
+.kpi-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:15px;text-align:left;cursor:pointer;transition:.16s;box-shadow:var(--shadow);width:100%}
+.kpi-card:hover{border-color:var(--lavender);transform:translateY(-1px)}
+.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
+.kpi-lbl{font-size:12px;color:var(--muted);font-weight:500}
+.kpi-ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.kpi-ico svg{width:16px;height:16px}
+.kpi-val{font-size:19px;font-weight:700;letter-spacing:-.3px;word-break:break-word}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;padding:9px 15px;font-size:13px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.14s;white-space:nowrap}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-sm{padding:6px 11px;font-size:12px;border-radius:10px}
+.btn-primary{background:var(--v-deep);color:#fff}
+.btn-primary:hover{background:var(--v-deep-h)}
+.btn-secondary{background:var(--lavender-lt);color:var(--v-deep)}
+.btn-secondary:hover{background:#E1D7F4}
+.btn-outline{background:#fff;border-color:#DCD8EA;color:var(--text)}
+.btn-outline:hover{background:var(--bg)}
+.btn-ghost{background:transparent;color:var(--v-deep)}
+.btn-ghost:hover{background:var(--lavender-lt)}
+.btn-success{background:var(--success);color:#fff}
+.btn-danger{background:var(--danger);color:#fff}
+.btn svg{width:15px;height:15px;flex-shrink:0}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.b-neutral{background:#F1F2F6;color:var(--text);border-color:#E2E4EC}
+.b-violet{background:var(--lavender-lt);color:var(--v-deep);border-color:#D5C7F2}
+.b-success{background:var(--success-bg);color:var(--success-tx);border-color:#BCE3D3}
+.b-warning{background:var(--warning-bg);color:var(--warning-tx);border-color:#F3D8AC}
+.b-danger{background:var(--danger-bg);color:var(--danger-tx);border-color:#EFC3C8}
+.b-info{background:var(--info-bg);color:var(--info-tx);border-color:#C4E1F9}
+.c-dot{width:7px;height:7px;border-radius:99px;display:inline-block}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;font-weight:600;color:var(--text)}
+.field .hint{font-size:11px;color:var(--muted)}
+.input,.select,.textarea{width:100%;border:1px solid #DCD8EA;border-radius:11px;background:#fff;padding:8px 11px;color:var(--text);outline:none;transition:.14s}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--v-main);box-shadow:0 0 0 3px rgba(128,98,197,.16)}
+.textarea{resize:vertical}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.span-2{grid-column:span 2}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}.span-2{grid-column:span 1}}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{border:1px solid var(--border);background:#fff;color:var(--muted);padding:7px 13px;border-radius:11px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab-btn.active{background:var(--v-deep);color:#fff;border-color:var(--v-deep)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:10px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--border-soft);vertical-align:middle;font-size:13px}
+tr:hover td{background:rgba(248,247,251,.75)}
+.row-item{width:100%;border:0;background:transparent;padding:11px 8px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;text-align:left;cursor:pointer;border-radius:10px}
+.row-item:hover{background:var(--bg)}
+.row-item:last-child{border-bottom:0}
+.time-pill{padding:6px 10px;border-radius:10px;background:var(--lavender-lt);color:var(--v-deep);font-weight:700;font-size:12px;white-space:nowrap}
+.alert-box{padding:11px 12px;border-radius:12px;border:1px solid var(--border);font-size:12px;background:var(--bg)}
+.alert-box.danger{background:rgba(251,236,239,.7);border-color:#EFC3C8}
+.alert-box.warning{background:rgba(253,244,231,.8);border-color:#F3D8AC}
+.modal-overlay{position:fixed;inset:0;z-index:80;background:rgba(48,48,68,.45);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:14px}
+.modal{background:#fff;border:1px solid var(--border);border-radius:20px;width:100%;max-width:680px;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(48,48,68,.22)}
+.modal.sm{max-width:430px}
+.modal.lg{max-width:820px}
+.modal-head{padding:16px 20px;border-bottom:1px solid var(--border-soft);display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.modal-body{padding:18px 20px;overflow-y:auto;flex:1}
+.modal-foot{padding:12px 20px;border-top:1px solid var(--border-soft);background:#FAFAFD;border-radius:0 0 20px 20px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--bg)}
+.login-card{width:100%;max-width:860px;background:#fff;border:1px solid var(--border);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 12px 40px rgba(87,52,154,.1)}
+@media(max-width:760px){.login-card{grid-template-columns:1fr}}
+.login-brand{background:var(--v-deep);color:#fff;padding:34px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.login-form{padding:32px 28px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.prog-track{width:100%;height:8px;background:var(--lavender-lt);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:var(--v-deep);border-radius:99px}
+.toasts{position:fixed;right:14px;bottom:calc(76px + var(--safe-b));z-index:100;display:flex;flex-direction:column;gap:8px;max-width:min(320px,calc(100vw - 28px));pointer-events:none}
+@media(min-width:1024px){.toasts{bottom:18px}}
+.toast{padding:11px 14px;border-radius:13px;color:#fff;font-size:12.5px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.18);background:var(--text)}
+.toast.error{background:var(--danger)}
+.toast.success{border-left:4px solid var(--success)}
+.flex{display:flex}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.gap-1{gap:6px}.gap-2{gap:10px}.gap-3{gap:14px}.mt-1{margin-top:4px}.mt-2{margin-top:8px}.mt-3{margin-top:14px}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:14px}
+.text-xs{font-size:12px}.text-sm{font-size:13.5px}.muted{color:var(--muted)}.bold{font-weight:700}
+.empty{text-align:center;padding:34px 16px;color:var(--muted);font-size:13px}
+.empty h4{color:var(--text);margin-bottom:4px;font-size:14px}
+.timeline{border-left:2px solid var(--lavender-lt);padding-left:16px;margin-left:6px;display:flex;flex-direction:column;gap:14px}
+.tl-item{position:relative}
+.tl-dot{width:10px;height:10px;border-radius:99px;background:var(--v-main);position:absolute;left:-22px;top:4px;box-shadow:0 0 0 3px #fff}
+.two-col-dash{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+@media(max-width:960px){.two-col-dash{grid-template-columns:1fr}}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media(max-width:960px){.week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.week-grid{grid-template-columns:1fr}}
+.day-col{border:1px solid var(--border);background:#FCFBFE;border-radius:13px;padding:9px;min-height:135px}
+.day-col.today{border-color:var(--v-main);background:#F5F1FD}
+.apt-chip{width:100%;border:1px solid var(--border);border-left-width:3px;background:#fff;border-radius:9px;padding:7px 8px;margin-top:6px;text-align:left;cursor:pointer;font-size:11.5px}
+.divider{border-top:1px solid var(--border-soft);margin:14px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+'use strict';
+
+/* ===== ICONS ===== */
+var ICONS={
+dashboard:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+sessions:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/>',
+brain:'<path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>',
+file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+card:'<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>',
+wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
+book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+box:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+search:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+menu:'<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',
+x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+check:'<polyline points="20 6 9 17 4 12"/>',
+trendUp:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+trendDown:'<polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/>',
+download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+edit:'<path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>',
+eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+archive:'<polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>',
+play:'<polygon points="5 3 19 12 5 21 5 3"/>',
+upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>'
+};
+function ic(n,c){return '<svg viewBox="0 0 24 24" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[n]||'')+'</svg>'}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function genId(p){return p+'_'+Math.random().toString(36).slice(2,10)}
+function getToday(tz){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:tz||'America/Caracas',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());var g=function(t){var f=p.find(function(x){return x.type===t});return f?f.value:''};return g('year')+'-'+g('month')+'-'+g('day')}catch(e){return new Date().toISOString().slice(0,10)}}
+function parseLocal(s){if(!s||s.length<10)return null;var a=s.slice(0,10).split('-').map(Number);return new Date(a[0],a[1]-1,a[2])}
+function shiftDate(s,d){var dt=parseLocal(s)||new Date();dt.setDate(dt.getDate()+d);return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0')}
+function fmtDate(s,opts){var dt=parseLocal(s);if(!dt)return '—';return new Intl.DateTimeFormat('es-VE',opts||{day:'2-digit',month:'short',year:'numeric'}).format(dt)}
+function calcAge(b,r){var bd=parseLocal(b),rf=parseLocal(r)||new Date();if(!bd)return '—';var a=rf.getFullYear()-bd.getFullYear();if(rf.getMonth()<bd.getMonth()||(rf.getMonth()===bd.getMonth()&&rf.getDate()<bd.getDate()))a--;return a>=0?a+' años':'—'}
+function fmtMoney(n,cur){var x=Number(n||0);if(cur==='VES')return 'Bs. '+x.toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' USD'}
+function toMin(t){if(!t||t.indexOf(':')<0)return 0;var a=t.split(':').map(Number);return (a[0]||0)*60+(a[1]||0)}
+function downloadFile(name,c,t){var b=new Blob([c],{type:t||'text/plain;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u)}
+
+/* ===== HASH (SHA-256) ===== */
+async function hashPwd(str){
+  if(window.crypto&&crypto.subtle){
+    var buf=new TextEncoder().encode(str);
+    var h=await crypto.subtle.digest('SHA-256',buf);
+    return Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+  }
+  // fallback simple hash
+  var h=0;for(var i=0;i<str.length;i++){h=((h<<5)-h)+str.charCodeAt(i);h|=0}
+  return 'fb_'+Math.abs(h).toString(16)+'_'+str.length;
+}
+
+/* ===== CATALOGS ===== */
+var APT_TYPES=['Evaluación','Intervención','Seguimiento','Entrevista familiar','Orientación','Reunión escolar','Otros'];
+var APT_STATUSES=['Programada','Confirmada','Realizada','Cancelada','Inasistencia','Reprogramada'];
+var OBJ_STATUSES=['Pendiente','En proceso','Alcanzado','Requiere refuerzo','Reformulado'];
+var INC_CATS=['Consultas','Paquetes','Evaluaciones','Informes','Orientaciones','Otros'];
+var EXP_CATS=['Alquiler','Servicios','Materiales','Papelería','Publicidad','Transporte','Honorarios','Mantenimiento','Otros'];
+var RES_TYPES=['Actividades','Ejercicios','Guías','Juegos','Material imprimible','Estrategias','Recursos digitales'];
+var REPORT_TEMPLATES=[
+{id:'historia',name:'Historia psicopedagógica',sections:['Motivo de consulta','Antecedentes del desarrollo','Antecedentes escolares','Antecedentes familiares','Observaciones profesionales']},
+{id:'evaluacion',name:'Informe de evaluación',sections:['Datos de la evaluación','Instrumentos aplicados','Conducta observada','Resultados','Síntesis y recomendaciones']},
+{id:'evolucion',name:'Informe de evolución',sections:['Período reportado','Objetivos trabajados','Avances observados','Dificultades persistentes','Plan siguiente']},
+{id:'seguimiento',name:'Informe de seguimiento',sections:['Resumen de asistencia','Progreso en objetivos','Ajustes propuestos','Acuerdos']},
+{id:'egreso',name:'Informe de egreso',sections:['Motivo de egreso','Síntesis del proceso','Logros consolidados','Recomendaciones']}
+];
+var NAV_ITEMS=[
+{id:'dashboard',label:'Dashboard',icon:'dashboard'},
+{id:'patients',label:'Pacientes',icon:'users'},
+{id:'agenda',label:'Agenda',icon:'calendar'},
+{id:'sessions',label:'Sesiones',icon:'sessions'},
+{id:'evaluations',label:'Evaluaciones',icon:'brain'},
+{id:'reports',label:'Informes',icon:'file'},
+{id:'packages',label:'Paquetes y pagos',icon:'card'},
+{id:'finances',label:'Finanzas',icon:'wallet'},
+{id:'resources',label:'Recursos',icon:'book'},
+{id:'inventory',label:'Inventario',icon:'box'},
+{id:'centers',label:'Centros',icon:'building'},
+{id:'settings',label:'Configuración',icon:'settings'}
+];
+
+/* ===== STORAGE LAYER ===== */
+var K_USERS='ng_users_v1';
+var K_SESSION='ng_session_v1';
+var K_DATA='ng_data_v1_';
+
+function loadUsers(){try{return JSON.parse(localStorage.getItem(K_USERS)||'[]')}catch(e){return[]}}
+function saveUsers(u){localStorage.setItem(K_USERS,JSON.stringify(u))}
+function getSession(){try{return localStorage.getItem(K_SESSION)}catch(e){return null}}
+function setSession(e){localStorage.setItem(K_SESSION,e)}
+function clearSession(){localStorage.removeItem(K_SESSION)}
+
+function emptyData(){
+  return {
+    profile:{fullName:'',title:'Psicopedagoga',license:'',timezone:'America/Caracas',exchangeRate:100,defaultDuration:45},
+    centers:[],patients:[],guardians:[],appointments:[],sessions:[],objectives:[],
+    instruments:[],evaluations:[],reports:[],documents:[],services:[],
+    packages:[],packagePayments:[],packageConsumptions:[],transactions:[],
+    resources:[],inventory:[],inventoryMovements:[],dismissedAlerts:[],auditLogs:[]
+  };
+}
+
+function loadData(email){
+  try{
+    var raw=localStorage.getItem(K_DATA+email);
+    if(!raw){var d=emptyData();saveData(email,d);return d}
+    var d=JSON.parse(raw);
+    var base=emptyData();
+    for(var k in base){if(d[k]===undefined)d[k]=base[k]}
+    return d;
+  }catch(e){return emptyData()}
+}
+function saveData(email,data){
+  try{localStorage.setItem(K_DATA+email,JSON.stringify(data))}
+  catch(e){toast('Error al guardar: almacenamiento lleno','error')}
+}
+
+/* ===== STATE ===== */
+var S={
+  userEmail:null,
+  authTab:'login',
+  authError:'',
+  nav:'dashboard',
+  centerFilter:'all',
+  patientId:null,
+  patientTab:'resumen',
+  patientSearch:'',
+  patientStatus:'activos',
+  patientPage:1,
+  agendaView:'week',
+  agendaDate:getToday('America/Caracas'),
+  drawerOpen:false,
+  modal:null,
+  confirm:null,
+  toasts:[],
+  data:emptyData()
+};
+
+/* ===== HELPERS ===== */
+function today(){return getToday(S.data.profile.timezone||'America/Caracas')}
+function monthPref(){return today().slice(0,7)}
+function toast(msg,tone){
+  var id=genId('t');S.toasts.push({id:id,msg:msg,tone:tone||'success'});
+  renderToasts();
+  setTimeout(function(){S.toasts=S.toasts.filter(function(x){return x.id!==id});renderToasts()},3200);
+}
+function persist(){if(S.userEmail)saveData(S.userEmail,S.data)}
+function audit(action,entity,detail){
+  S.data.auditLogs.unshift({id:genId('l'),date:today(),time:new Date().toTimeString().slice(0,5),action:action,entity:entity,detail:detail});
+  if(S.data.auditLogs.length>200)S.data.auditLogs.length=200;
+  persist();
+}
+function centerBadge(cid){
+  var c=S.data.centers.find(function(x){return x.id===cid});
+  if(!c)return '<span class="badge b-neutral">Sin centro</span>';
+  return '<span class="badge" style="background:'+(c.bg||'#EDE7F8')+';color:'+(c.color||'#57349A')+';border-color:'+(c.border||'#D5C7F2')+'"><span class="c-dot" style="background:'+(c.color||'#57349A')+'"></span>'+esc(c.name)+'</span>';
+}
+function statusBadge(st){
+  var m={Activo:'success',Realizada:'success',Confirmada:'success',Alcanzado:'success',Revisada:'success',Programada:'violet','En proceso':'violet',Pendiente:'warning','Requiere refuerzo':'warning',Reprogramada:'warning',Cancelada:'danger',Cancelado:'danger',Inasistencia:'danger',Vencido:'danger',Egresado:'info',Reformulado:'info'};
+  return '<span class="badge b-'+(m[st]||'neutral')+'">'+esc(st)+'</span>';
+}
+
+function pkgStats(pkg,pays,cons){
+  if(!pkg)return {paid:0,balance:0,consumed:0,remaining:0};
+  var sum=0;
+  pays.filter(function(p){return p.packageId===pkg.id}).forEach(function(p){
+    if(p.currency===pkg.currency)sum+=Number(p.amount||0);
+    else if(p.currency==='VES'&&pkg.currency==='USD'&&Number(p.exchangeRate)>0)sum+=Number(p.amount||0)/Number(p.exchangeRate);
+    else if(p.currency==='USD'&&pkg.currency==='VES'&&Number(p.exchangeRate)>0)sum+=Number(p.amount||0)*Number(p.exchangeRate);
+  });
+  var r2=function(x){return Math.round((x+Number.EPSILON)*100)/100};
+  var paid=r2(sum);
+  var consumed=cons.filter(function(c){return c.packageId===pkg.id}).length;
+  return {paid:paid,balance:r2(Math.max(0,Number(pkg.price||0)-paid)),consumed:consumed,remaining:Math.max(0,Number(pkg.sessionCount||0)-consumed)};
+}
+
+function detectConflict(cand,list,ignoreId){
+  if(!cand||!cand.date||!cand.startTime||!cand.endTime)return null;
+  if(['Cancelada','Inasistencia'].indexOf(cand.status)>=0)return null;
+  var cs=toMin(cand.startTime),ce=toMin(cand.endTime);
+  if(ce<=cs)return {message:'La hora final debe ser posterior a la inicial.'};
+  for(var i=0;i<list.length;i++){
+    var a=list[i];
+    if(ignoreId&&a.id===ignoreId)continue;
+    if(a.date!==cand.date)continue;
+    if(['Cancelada','Inasistencia','Reprogramada'].indexOf(a.status)>=0)continue;
+    if(cs<toMin(a.endTime)&&ce>toMin(a.startTime))return {message:'Cruce con cita ('+a.startTime+'–'+a.endTime+').'};
+  }
+  return null;
+}
+
+function calcFinance(txs,pkgs,pays,cons,cFilter,mPref){
+  var s={USD:{inc:0,exp:0,net:0},VES:{inc:0,exp:0,net:0},recUSD:0,recVES:0};
+  txs.forEach(function(t){
+    if(cFilter!=='all'&&t.centerId!==cFilter)return;
+    if(mPref&&(!t.date||t.date.indexOf(mPref)!==0))return;
+    var c=t.currency==='VES'?'VES':'USD',a=Number(t.amount||0);
+    if(t.type==='Ingreso')s[c].inc+=a;else if(t.type==='Gasto')s[c].exp+=a;
+  });
+  ['USD','VES'].forEach(function(c){s[c].inc=Math.round(s[c].inc*100)/100;s[c].exp=Math.round(s[c].exp*100)/100;s[c].net=Math.round((s[c].inc-s[c].exp)*100)/100});
+  pkgs.forEach(function(pk){
+    if((cFilter!=='all'&&pk.centerId!==cFilter)||pk.status==='Cancelado')return;
+    var st=pkgStats(pk,pays,cons);
+    if(pk.currency==='VES')s.recVES+=st.balance;else s.recUSD+=st.balance;
+  });
+  s.recUSD=Math.round(s.recUSD*100)/100;s.recVES=Math.round(s.recVES*100)/100;
+  return s;
+}
+
+function completenessIssues(p,gs){
+  var out=[];
+  if(!p.birthDate)out.push('Fecha de nacimiento');
+  if(!p.school||!p.school.institution)out.push('Datos escolares');
+  if(!gs.some(function(g){return g.patientId===p.id&&g.phone}))out.push('Representante con teléfono');
+  return out;
+}
+
+/* ===== RENDER ===== */
+function render(){
+  var app=document.getElementById('app');
+  if(!S.userEmail){
+    app.innerHTML=viewLogin();
+    bindEvents();
+    return;
+  }
+  app.innerHTML=viewShell();
+  bindEvents();
+}
+
+function renderToasts(){
+  var el=document.getElementById('toasts');
+  if(!el)return;
+  el.innerHTML=S.toasts.map(function(t){return '<div class="toast '+t.tone+'">'+esc(t.msg)+'</div>'}).join('');
+}
+
+/* ===== LOGIN ===== */
+function viewLogin(){
+  return '<div class="login-wrap"><div class="login-card">'
+  +'<div class="login-brand">'
+  +'<div><div class="flex items-center gap-2 mb-3"><div class="brand-mark" style="background:rgba(255,255,255,.18)">NG</div><div><h1 style="font-size:20px;font-weight:800">NeuroGest</h1><div style="font-size:11px;opacity:.8">Gestión Psicopedagógica</div></div></div>'
+  +'<h2 style="font-size:22px;margin:18px 0 10px">Tu espacio privado de trabajo psicopedagógico.</h2>'
+  +'<p style="font-size:13px;opacity:.88;line-height:1.5;margin:0">Todos los datos que registres (pacientes, sesiones, informes, pagos) se guardan <strong>permanentemente en este dispositivo</strong>. Puedes exportarlos o eliminarlos cuando quieras.</p></div>'
+  +'<div style="font-size:11.5px;opacity:.9;border-top:1px solid rgba(255,255,255,.18);padding-top:14px;display:flex;flex-direction:column;gap:6px">'
+  +'<div>• Datos guardados en tu navegador (localStorage)</div>'
+  +'<div>• Multi-usuario: cada correo tiene sus propios datos</div>'
+  +'<div>• Exporta/Importa respaldo completo en JSON</div></div></div>'
+  +'<div class="login-form">'
+  +'<div class="flex gap-1"><button class="tab-btn '+(S.authTab==='login'?'active':'')+'" data-action="authTab" data-val="login">Iniciar sesión</button><button class="tab-btn '+(S.authTab==='register'?'active':'')+'" data-action="authTab" data-val="register">Crear cuenta</button></div>'
+  +(S.authTab==='register'
+    ?'<form data-form="register" style="display:flex;flex-direction:column;gap:12px"><div><h3 style="font-size:17px">Nueva cuenta</h3><p class="text-xs muted mt-1">Tu cuenta se crea localmente en este navegador.</p></div>'
+      +'<div class="field"><label>Correo electrónico <span style="color:var(--danger)">*</span></label><input name="email" class="input" type="email" required placeholder="tu@correo.com"/></div>'
+      +'<div class="field"><label>Contraseña <span style="color:var(--danger)">*</span></label><input name="pwd" class="input" type="password" required minlength="4" placeholder="Mínimo 4 caracteres"/><div class="hint">Se guarda cifrada con SHA-256 en tu navegador.</div></div>'
+      +'<div class="field"><label>Confirmar contraseña <span style="color:var(--danger)">*</span></label><input name="pwd2" class="input" type="password" required/></div>'
+      +'<button type="submit" class="btn btn-primary">Crear cuenta y entrar</button></form>'
+    :'<form data-form="login" style="display:flex;flex-direction:column;gap:12px"><div><h3 style="font-size:17px">Iniciar sesión</h3><p class="text-xs muted mt-1">Ingresa tu correo y contraseña.</p></div>'
+      +(S.authError?'<div class="alert-box danger">'+esc(S.authError)+'</div>':'')
+      +'<div class="field"><label>Correo electrónico</label><input name="email" class="input" type="email" required/></div>'
+      +'<div class="field"><label>Contraseña</label><input name="pwd" class="input" type="password" required/></div>'
+      +'<button type="submit" class="btn btn-primary">Entrar</button>'
+      +'<p class="text-xs muted" style="text-align:center;margin:0;font-size:11px">Los datos se guardan solo en este navegador.</p></form>')
+  +'</div></div></div>';
+}
+
+/* ===== SHELL ===== */
+function viewShell(){
+  var navHtml=NAV_ITEMS.map(function(n){
+    return '<button class="nav-btn '+(S.nav===n.id?'active':'')+'" data-action="nav" data-val="'+n.id+'">'+ic(n.icon)+'<span>'+esc(n.label)+'</span></button>';
+  }).join('');
+  var body='';
+  switch(S.nav){
+    case 'dashboard':body=viewDashboard();break;
+    case 'patients':body=viewPatients();break;
+    case 'agenda':body=viewAgenda();break;
+    case 'sessions':body=viewSessions();break;
+    case 'evaluations':body=viewEvaluations();break;
+    case 'reports':body=viewReports();break;
+    case 'packages':body=viewPackages();break;
+    case 'finances':body=viewFinances();break;
+    case 'resources':body=viewResources();break;
+    case 'inventory':body=viewInventory();break;
+    case 'centers':body=viewCenters();break;
+    case 'settings':body=viewSettings();break;
+    default:body='<div class="empty"><h4>Sección no disponible</h4></div>';
+  }
+  var centersOpt='<option value="all"'+(S.centerFilter==='all'?' selected':'')+'>Todos los centros</option>'
+    +S.data.centers.map(function(c){return '<option value="'+esc(c.id)+'"'+(S.centerFilter===c.id?' selected':'')+'>'+esc(c.name)+'</option>'}).join('');
+  return '<div class="app-shell">'
+    +'<div class="backdrop'+(S.drawerOpen?' open':'')+'" data-action="closeDrawer"></div>'
+    +'<aside class="sidebar'+(S.drawerOpen?' open':'')+'">'
+      +'<div class="brand"><div class="flex items-center gap-2"><div class="brand-mark">NG</div><div><div class="bold" style="font-size:14px">NeuroGest</div><div class="text-xs muted">Gestión Psicopedagógica</div></div></div>'
+      +'<button class="icon-btn" data-action="closeDrawer" style="display:none" id="closeSidebarBtn">'+ic('x')+'</button></div>'
+      +'<div class="nav-list">'+navHtml+'</div>'
+      +'<div class="sidebar-foot">'
+        +'<div class="user-pill">'+ic('users')+'<span>'+esc(S.userEmail)+'</span></div>'
+        +'<button class="nav-btn" data-action="logout" style="color:var(--danger)">'+ic('logout')+'<span>Cerrar sesión</span></button>'
+      +'</div>'
+    +'</aside>'
+    +'<div class="main-col">'
+      +'<div class="topbar">'
+        +'<div class="topbar-left">'
+          +'<button class="hamburger" data-action="openDrawer">'+ic('menu')+'</button>'
+          +'<select class="center-select" data-action="centerFilter">'+centersOpt+'</select>'
+        +'</div>'
+        +'<div class="topbar-right">'
+          +'<span class="badge b-violet" style="display:none" id="onlineBadge"></span>'
+          +'<button class="icon-btn" data-action="nav" data-val="settings" title="Configuración">'+ic('settings')+'</button>'
+        +'</div>'
+      +'</div>'
+      +'<div class="content">'+body+'</div>'
+    +'</div>'
+    +'<nav class="bottom-nav">'
+      +NAV_ITEMS.slice(0,5).map(function(n){return '<button class="bnav-btn '+(S.nav===n.id?'active':'')+'" data-action="nav" data-val="'+n.id+'">'+ic(n.icon)+'<span>'+esc(n.label.split(' ')[0])+'</span></button>'}).join('')
+    +'</nav>'
+  +'</div>'
+  +'<div class="toasts" id="toasts"></div>'
+  +(S.modal?renderModal():'')
+  +(S.confirm?renderConfirm():'');
+}
+
+/* ===== DASHBOARD ===== */
+function viewDashboard(){
+  var cf=S.centerFilter,td=today(),mp=monthPref();
+  var pats=S.data.patients.filter(function(p){return !p.archived&&(cf==='all'||(p.centerIds||[]).indexOf(cf)>=0)});
+  var apts=S.data.appointments.filter(function(a){return cf==='all'||a.centerId===cf});
+  var fin=calcFinance(S.data.transactions,S.data.packages,S.data.packagePayments,S.data.packageConsumptions,cf,mp);
+  var kpis=[
+    {l:'Pacientes activos',v:pats.length,i:'users',bg:'#EDE7F8',c:'#57349A',n:'patients'},
+    {l:'Citas hoy',v:apts.filter(function(a){return a.date===td}).length,i:'calendar',bg:'#EAF7F1',c:'#35A879',n:'agenda'},
+    {l:'Ingresos del mes',v:fmtMoney(fin.USD.inc,'USD'),i:'trendUp',bg:'#EAF7F1',c:'#35A879',n:'finances'},
+    {l:'Por cobrar',v:fmtMoney(fin.recUSD,'USD'),i:'card',bg:'#FDF4E7',c:'#E5A44D',n:'packages'}
+  ];
+  return '<div class="page-head"><div><h2 class="page-title">Hola de nuevo</h2><div class="page-sub">Resumen de tu práctica</div></div>'
+    +'<div class="flex gap-1"><button class="btn btn-primary btn-sm" data-action="newPatient">'+ic('plus')+' Paciente</button>'
+    +'<button class="btn btn-outline btn-sm" data-action="newAppt">'+ic('calendar')+' Cita</button></div></div>'
+    +'<div class="grid g-4 mb-3">'+kpis.map(function(k){
+      return '<button class="kpi-card" data-action="nav" data-val="'+k.n+'"><div class="kpi-top"><span class="kpi-lbl">'+esc(k.l)+'</span><div class="kpi-ico" style="background:'+k.bg+';color:'+k.c+'">'+ic(k.i,k.c)+'</div></div><div class="kpi-val">'+esc(k.v)+'</div></button>';
+    }).join('')+'</div>'
+    +(S.data.patients.length===0
+      ?'<div class="card"><div class="empty"><h4>Bienvenido a NeuroGest</h4><p>Empieza creando tu primer paciente o configurando un centro.</p><button class="btn btn-primary mt-2" data-action="newPatient">'+ic('plus')+' Crear primer paciente</button></div></div>'
+      :'<div class="card"><h3 style="font-size:15px;margin-bottom:10px">Últimos pacientes</h3>'
+        +S.data.patients.slice(-5).reverse().map(function(p){
+          return '<button class="row-item" data-action="openPatient" data-id="'+p.id+'"><div class="flex items-center gap-2"><div><div class="bold">'+esc(p.firstName+' '+p.lastName)+'</div><div class="text-xs muted">'+esc(calcAge(p.birthDate,td))+' • '+esc(p.school&&p.school.grade||'Sin grado')+'</div></div></div>'+statusBadge(p.status)+'</button>';
+        }).join('')+'</div>');
+}
+
+/* ===== PATIENTS ===== */
+function viewPatients(){
+  if(S.patientId){
+    var pat=S.data.patients.find(function(p){return p.id===S.patientId});
+    if(pat)return viewPatientProfile(pat);
+  }
+  var q=S.patientSearch.trim().toLowerCase();
+  var list=S.data.patients.filter(function(p){
+    if(S.centerFilter!=='all'&&(p.centerIds||[]).indexOf(S.centerFilter)<0)return false;
+    if(S.patientStatus==='activos'&&p.archived)return false;
+    if(S.patientStatus==='archivados'&&!p.archived)return false;
+    if(q&&((p.firstName+' '+p.lastName+' '+((p.school&&p.school.institution)||'')).toLowerCase().indexOf(q)<0))return false;
+    return true;
+  });
+  list.sort(function(a,b){return (a.firstName+a.lastName).localeCompare(b.firstName+b.lastName)});
+  return '<div class="page-head"><div><h2 class="page-title">Pacientes</h2><div class="page-sub">Expedientes clínicos</div></div>'
+    +'<button class="btn btn-primary" data-action="newPatient">'+ic('plus')+' Crear paciente</button></div>'
+    +'<div class="card card-tight">'
+    +'<div class="flex flex-wrap gap-2 mb-3 items-center">'
+    +'<div style="flex:1;min-width:200px"><input class="input" id="patientSearch" placeholder="Buscar..." value="'+esc(S.patientSearch)+'"/></div>'
+    +'<select class="select" style="width:auto" id="patientStatus">'
+    +'<option value="activos"'+(S.patientStatus==='activos'?' selected':'')+'>Activos</option>'
+    +'<option value="archivados"'+(S.patientStatus==='archivados'?' selected':'')+'>Archivados</option>'
+    +'<option value="todos"'+(S.patientStatus==='todos'?' selected':'')+'>Todos</option></select>'
+    +'</div>'
+    +'<div class="table-wrap"><table><thead><tr><th>Paciente</th><th>Edad</th><th>Centro</th><th>Grado</th><th>Estado</th><th></th></tr></thead><tbody>'
+    +(list.length?list.map(function(p){
+      return '<tr><td><button style="border:0;background:transparent;padding:0;cursor:pointer;text-align:left" data-action="openPatient" data-id="'+p.id+'"><div class="bold" style="color:var(--v-deep)">'+esc(p.firstName+' '+p.lastName)+'</div></button></td>'
+        +'<td>'+esc(calcAge(p.birthDate,today()))+'</td>'
+        +'<td><div class="flex flex-wrap gap-1">'+(p.centerIds||[]).map(centerBadge).join('')+'</div></td>'
+        +'<td>'+esc((p.school&&p.school.grade)||'—')+'</td>'
+        +'<td>'+statusBadge(p.archived?'Archivado':p.status)+'</td>'
+        +'<td><div class="flex gap-1">'
+          +'<button class="icon-btn" data-action="openPatient" data-id="'+p.id+'">'+ic('eye')+'</button>'
+          +'<button class="icon-btn" data-action="editPatient" data-id="'+p.id+'">'+ic('edit')+'</button>'
+          +'<button class="icon-btn danger" data-action="deletePatient" data-id="'+p.id+'">'+ic('trash')+'</button>'
+        +'</div></td></tr>';
+    }).join(''):'<tr><td colspan="6"><div class="empty"><h4>Sin pacientes</h4>Crea tu primer paciente para empezar.</div></td></tr>')
+    +'</tbody></table></div></div>';
+}
+
+function viewPatientProfile(p){
+  var tabs=[['resumen','Resumen'],['personales','Datos personales'],['historia','Historia'],['sesiones','Sesiones'],['evaluaciones','Evaluaciones'],['informes','Informes'],['pagos','Pagos']];
+  var body='';
+  if(S.patientTab==='resumen'){
+    body='<div class="grid g-4 mb-3">'
+      +'<div class="card card-tight"><div class="text-xs muted">Edad</div><div class="bold">'+esc(calcAge(p.birthDate,today()))+'</div></div>'
+      +'<div class="card card-tight"><div class="text-xs muted">Sesiones</div><div class="bold">'+S.data.sessions.filter(function(s){return s.patientId===p.id}).length+'</div></div>'
+      +'<div class="card card-tight"><div class="text-xs muted">Evaluaciones</div><div class="bold">'+S.data.evaluations.filter(function(e){return e.patientId===p.id}).length+'</div></div>'
+      +'<div class="card card-tight"><div class="text-xs muted">Paquetes</div><div class="bold">'+S.data.packages.filter(function(k){return k.patientId===p.id}).length+'</div></div>'
+      +'</div>';
+  }else if(S.patientTab==='personales'){
+    body='<div class="grid g-2">'
+      +'<div class="card card-tight"><div class="text-xs muted">Nacimiento</div><div class="bold">'+fmtDate(p.birthDate)+'</div></div>'
+      +'<div class="card card-tight"><div class="text-xs muted">Documento</div><div class="bold">'+esc(p.documentId||'—')+'</div></div>'
+      +'<div class="card card-tight"><div class="text-xs muted">Institución</div><div class="bold">'+esc((p.school&&p.school.institution)||'—')+'</div></div>'
+      +'<div class="card card-tight"><div class="text-xs muted">Grado</div><div class="bold">'+esc((p.school&&p.school.grade)||'—')+'</div></div>'
+      +'</div>';
+  }else if(S.patientTab==='historia'){
+    body='<div class="card"><div class="text-xs muted">Motivo</div><div class="mt-1">'+esc((p.history&&p.history.reason)||'—')+'</div>'
+      +'<div class="divider"></div><div class="text-xs muted">Antecedentes del desarrollo</div><div class="mt-1">'+esc((p.history&&p.history.development)||'—')+'</div>'
+      +'<div class="divider"></div><div class="text-xs muted">Antecedentes escolares</div><div class="mt-1">'+esc((p.history&&p.history.school)||'—')+'</div></div>';
+  }else if(S.patientTab==='sesiones'){
+    var ses=S.data.sessions.filter(function(s){return s.patientId===p.id}).sort(function(a,b){return b.date.localeCompare(a.date)});
+    body='<div class="flex justify-between mb-2"><h3 style="font-size:15px">Sesiones ('+ses.length+')</h3><button class="btn btn-primary btn-sm" data-action="newSession" data-id="'+p.id+'">'+ic('plus')+' Nueva</button></div>'
+      +(ses.length?ses.map(function(s){
+        return '<div class="card card-tight mb-2"><div class="flex justify-between"><div><strong>Sesión #'+s.sessionNumber+'</strong> · '+fmtDate(s.date)+'</div><div class="flex gap-1"><button class="icon-btn" data-action="editSession" data-id="'+s.id+'">'+ic('edit')+'</button><button class="icon-btn danger" data-action="deleteSession" data-id="'+s.id+'">'+ic('trash')+'</button></div></div>'
+          +'<div class="text-sm mt-1">'+esc(s.generalObjective||'')+'</div></div>';
+      }).join(''):'<div class="empty">Sin sesiones aún.</div>');
+  }else if(S.patientTab==='evaluaciones'){
+    var evs=S.data.evaluations.filter(function(e){return e.patientId===p.id});
+    body='<div class="flex justify-between mb-2"><h3 style="font-size:15px">Evaluaciones ('+evs.length+')</h3><button class="btn btn-primary btn-sm" data-action="newEval" data-id="'+p.id+'">'+ic('plus')+' Nueva</button></div>'
+      +(evs.length?evs.map(function(e){
+        var ins=S.data.instruments.find(function(i){return i.id===e.instrumentId});
+        return '<div class="card card-tight mb-2"><div class="flex justify-between"><div><strong>'+esc(ins?ins.name:'Prueba')+'</strong> · '+fmtDate(e.date)+'</div><div class="flex gap-1"><button class="icon-btn" data-action="editEval" data-id="'+e.id+'">'+ic('edit')+'</button><button class="icon-btn danger" data-action="deleteEval" data-id="'+e.id+'">'+ic('trash')+'</button></div></div><div class="text-sm mt-1">'+esc(e.interpretation||'')+'</div></div>';
+      }).join(''):'<div class="empty">Sin evaluaciones.</div>');
+  }else if(S.patientTab==='informes'){
+    var reps=S.data.reports.filter(function(r){return r.patientId===p.id});
+    body='<div class="flex justify-between mb-2"><h3 style="font-size:15px">Informes ('+reps.length+')</h3><button class="btn btn-primary btn-sm" data-action="newReport" data-id="'+p.id+'">'+ic('plus')+' Nuevo</button></div>'
+      +(reps.length?reps.map(function(r){
+        return '<div class="card card-tight mb-2"><div class="flex justify-between"><div><strong>'+esc(r.title)+'</strong><div class="text-xs muted">'+fmtDate(r.updatedAt)+'</div></div><div class="flex gap-1"><button class="icon-btn" data-action="editReport" data-id="'+r.id+'">'+ic('edit')+'</button><button class="icon-btn danger" data-action="deleteReport" data-id="'+r.id+'">'+ic('trash')+'</button></div></div></div>';
+      }).join(''):'<div class="empty">Sin informes.</div>');
+  }else if(S.patientTab==='pagos'){
+    var pkgs=S.data.packages.filter(function(k){return k.patientId===p.id});
+    body='<div class="flex justify-between mb-2"><h3 style="font-size:15px">Paquetes ('+pkgs.length+')</h3><button class="btn btn-primary btn-sm" data-action="newPkg" data-id="'+p.id+'">'+ic('plus')+' Nuevo</button></div>'
+      +(pkgs.length?pkgs.map(function(k){
+        var st=pkgStats(k,S.data.packagePayments,S.data.packageConsumptions);
+        return '<div class="card card-tight mb-2"><div class="flex justify-between"><div><strong>'+esc(k.name)+'</strong><div class="text-xs muted">'+st.consumed+'/'+k.sessionCount+' sesiones · '+fmtMoney(k.price,k.currency)+'</div></div><div class="text-xs">Saldo: <strong>'+fmtMoney(st.balance,k.currency)+'</strong></div></div></div>';
+      }).join(''):'<div class="empty">Sin paquetes.</div>');
+  }
+  return '<div class="page-head"><div class="flex items-center gap-2"><button class="icon-btn" data-action="backPatients">'+ic('left')+'</button><div><h2 class="page-title">'+esc(p.firstName+' '+p.lastName)+'</h2><div class="page-sub">'+esc(calcAge(p.birthDate,today()))+' · '+esc((p.school&&p.school.grade)||'Sin grado')+'</div></div></div>'
+    +'<div class="flex gap-1"><button class="btn btn-outline btn-sm" data-action="editPatient" data-id="'+p.id+'">'+ic('edit')+' Editar</button><button class="btn btn-danger btn-sm" data-action="deletePatient" data-id="'+p.id+'">'+ic('trash')+' Eliminar</button></div></div>'
+    +'<div class="tabs">'+tabs.map(function(t){return '<button class="tab-btn '+(S.patientTab===t[0]?'active':'')+'" data-action="patientTab" data-val="'+t[0]+'">'+esc(t[1])+'</button>'}).join('')+'</div>'
+    +body;
+}
+
+/* ===== AGENDA ===== */
+function viewAgenda(){
+  var cf=S.centerFilter;
+  var apts=S.data.appointments.filter(function(a){return cf==='all'||a.centerId===cf});
+  var dates=[];
+  for(var i=0;i<7;i++)dates.push(shiftDate(S.agendaDate,i));
+  return '<div class="page-head"><div><h2 class="page-title">Agenda</h2><div class="page-sub">Semana del '+fmtDate(S.agendaDate)+'</div></div>'
+    +'<div class="flex gap-1"><button class="btn btn-outline btn-sm" data-action="shiftAgenda" data-val="-7">'+ic('left')+'</button>'
+    +'<button class="btn btn-outline btn-sm" data-action="todayAgenda">Hoy</button>'
+    +'<button class="btn btn-outline btn-sm" data-action="shiftAgenda" data-val="7">'+ic('right')+'</button>'
+    +'<button class="btn btn-primary btn-sm" data-action="newAppt">'+ic('plus')+' Cita</button></div></div>'
+    +'<div class="week-grid">'
+    +dates.map(function(d){
+      var isT=d===today();
+      var dayApts=apts.filter(function(a){return a.date===d}).sort(function(a,b){return a.startTime.localeCompare(b.startTime)});
+      return '<div class="day-col'+(isT?' today':'')+'"><div class="text-xs bold">'+fmtDate(d,{weekday:'short',day:'2-digit',month:'short'})+'</div>'
+        +dayApts.map(function(a){
+          var p=S.data.patients.find(function(x){return x.id===a.patientId});
+          return '<button class="apt-chip" data-action="editAppt" data-id="'+a.id+'" style="border-left-color:'+(a.status==='Realizada'?'#35A879':a.status==='Cancelada'?'#D75C67':'#8062C5')+'"><strong>'+a.startTime+'</strong><div>'+esc(p?p.firstName:'Paciente')+'</div><div class="text-xs muted">'+esc(a.type)+'</div></button>';
+        }).join('')
+        +'</div>';
+    }).join('')
+    +'</div>';
+}
+
+/* ===== SESSIONS ===== */
+function viewSessions(){
+  var list=S.data.sessions.slice().sort(function(a,b){return b.date.localeCompare(a.date)});
+  return '<div class="page-head"><div><h2 class="page-title">Sesiones</h2><div class="page-sub">Registro de sesiones de intervención</div></div></div>'
+    +'<div class="card card-tight"><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Paciente</th><th>N°</th><th>Objetivo</th><th></th></tr></thead><tbody>'
+    +(list.length?list.map(function(s){
+      var p=S.data.patients.find(function(x){return x.id===s.patientId});
+      return '<tr><td>'+fmtDate(s.date)+'</td><td>'+esc(p?p.firstName+' '+p.lastName:'—')+'</td><td>#'+s.sessionNumber+'</td><td>'+esc(s.generalObjective||'')+'</td>'
+        +'<td><div class="flex gap-1"><button class="icon-btn" data-action="editSession" data-id="'+s.id+'">'+ic('edit')+'</button><button class="icon-btn danger" data-action="deleteSession" data-id="'+s.id+'">'+ic('trash')+'</button></div></td></tr>';
+    }).join(''):'<tr><td colspan="5"><div class="empty">Sin sesiones</div></td></tr>')
+    +'</tbody></table></div></div>';
+}
+
+/* ===== EVALUATIONS ===== */
+function viewEvaluations(){
+  var list=S.data.evaluations.slice().sort(function(a,b){return b.date.localeCompare(a.date)});
+  return '<div class="page-head"><div><h2 class="page-title">Evaluaciones</h2><div class="page-sub">Aplicación de instrumentos</div></div></div>'
+    +'<div class="card card-tight"><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Paciente</th><th>Instrumento</th><th>Estado</th><th></th></tr></thead><tbody>'
+    +(list.length?list.map(function(e){
+      var p=S.data.patients.find(function(x){return x.id===e.patientId});
+      var ins=S.data.instruments.find(function(i){return i.id===e.instrumentId});
+      return '<tr><td>'+fmtDate(e.date)+'</td><td>'+esc(p?p.firstName+' '+p.lastName:'—')+'</td><td>'+esc(ins?ins.name:'—')+'</td><td>'+statusBadge(e.reviewStatus||'Pendiente')+'</td>'
+        +'<td><div class="flex gap-1"><button class="icon-btn" data-action="editEval" data-id="'+e.id+'">'+ic('edit')+'</button><button class="icon-btn danger" data-action="deleteEval" data-id="'+e.id+'">'+ic('trash')+'</button></div></td></tr>';
+    }).join(''):'<tr><td colspan="5"><div class="empty">Sin evaluaciones</div></td></tr>')
+    +'</tbody></table></div></div>';
+}
+
+/* ===== REPORTS ===== */
+function viewReports(){
+  var list=S.data.reports.slice().sort(function(a,b){return (b.updatedAt||'').localeCompare(a.updatedAt||'')});
+  return '<div class="page-head"><div><h2 class="page-title">Informes</h2><div class="page-sub">Documentos profesionales</div></div></div>'
+    +'<div class="grid g-2">'
+    +(list.length?list.map(function(r){
+      var p=S.data.patients.find(function(x){return x.id===r.patientId});
+      return '<div class="card card-tight"><div class="flex justify-between"><div><strong>'+esc(r.title)+'</strong><div class="text-xs muted">'+esc(p?p.firstName:'—')+' · '+fmtDate(r.updatedAt)+'</div></div>'
+        +'<div class="flex gap-1"><button class="icon-btn" data-action="editReport" data-id="'+r.id+'">'+ic('edit')+'</button><button class="icon-btn danger" data-action="deleteReport" data-id="'+r.id+'">'+ic('trash')+'</button></div></div>'
+        +'<div class="text-sm mt-2" style="white-space:pre-wrap;max-height:100px;overflow:hidden">'+esc((r.content||'').slice(0,200))+'</div></div>';
+    }).join(''):'<div class="empty" style="grid-column:1/-1">Sin informes</div>')
+    +'</div>';
+}
+
+/* ===== PACKAGES ===== */
+function viewPackages(){
+  var list=S.data.packages.slice().sort(function(a,b){return (b.purchaseDate||'').localeCompare(a.purchaseDate||'')});
+  return '<div class="page-head"><div><h2 class="page-title">Paquetes y pagos</h2><div class="page-sub">Sesiones prepagadas y abonos</div></div>'
+    +'<button class="btn btn-primary btn-sm" data-action="newPkg">'+ic('plus')+' Nuevo paquete</button></div>'
+    +'<div class="card card-tight"><div class="table-wrap"><table><thead><tr><th>Paciente</th><th>Paquete</th><th>Sesiones</th><th>Precio</th><th>Pagado</th><th>Saldo</th><th></th></tr></thead><tbody>'
+    +(list.length?list.map(function(k){
+      var p=S.data.patients.find(function(x){return x.id===k.patientId});
+      var st=pkgStats(k,S.data.packagePayments,S.data.packageConsumptions);
+      return '<tr><td>'+esc(p?p.firstName+' '+p.lastName:'—')+'</td><td>'+esc(k.name)+'</td><td>'+st.consumed+'/'+k.sessionCount+'</td><td>'+fmtMoney(k.price,k.currency)+'</td><td>'+fmtMoney(st.paid,k.currency)+'</td><td>'+fmtMoney(st.balance,k.currency)+'</td>'
+        +'<td><div class="flex gap-1"><button class="icon-btn" data-action="editPkg" data-id="'+k.id+'">'+ic('edit')+'</button><button class="icon-btn danger" data-action="deletePkg" data-id="'+k.id+'">'+ic('trash')+'</button></div></td></tr>';
+    }).join(''):'<tr><td colspan="7"><div class="empty">Sin paquetes</div></td></tr>')
+    +'</tbody></table></div></div>';
+}
+
+/* ===== FINANCES ===== */
+function viewFinances(){
+  var cf=S.centerFilter,mp=monthPref();
+  var fin=calcFinance(S.data.transactions,S.data.packages,S.data.packagePayments,S.data.packageConsumptions,cf,mp);
+  var txs=S.data.transactions.filter(function(t){return (cf==='all'||t.centerId===cf)&&(!t.date||t.date.indexOf(mp)===0)}).sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+  return '<div class="page-head"><div><h2 class="page-title">Finanzas</h2><div class="page-sub">Mes actual · USD y VES separados</div></div>'
+    +'<button class="btn btn-primary btn-sm" data-action="newTx">'+ic('plus')+' Nuevo movimiento</button></div>'
+    +'<div class="grid g-4 mb-3">'
+    +'<div class="card card-tight"><div class="text-xs muted">Ingresos USD</div><div class="bold" style="font-size:18px">'+fmtMoney(fin.USD.inc,'USD')+'</div></div>'
+    +'<div class="card card-tight"><div class="text-xs muted">Gastos USD</div><div class="bold" style="font-size:18px">'+fmtMoney(fin.USD.exp,'USD')+'</div></div>'
+    +'<div class="card card-tight"><div class="text-xs muted">Neto USD</div><div class="bold" style="font-size:18px">'+fmtMoney(fin.USD.net,'USD')+'</div></div>'
+    +'<div class="card card-tight"><div class="text-xs muted">Neto VES</div><div class="bold" style="font-size:18px">'+fmtMoney(fin.VES.net,'VES')+'</div></div>'
+    +'</div>'
+    +'<div class="card card-tight"><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Descripción</th><th>Monto</th><th></th></tr></thead><tbody>'
+    +(txs.length?txs.map(function(t){
+      return '<tr><td>'+fmtDate(t.date)+'</td><td>'+statusBadge(t.type)+'</td><td>'+esc(t.description)+'</td><td><strong>'+fmtMoney(t.amount,t.currency)+'</strong></td>'
+        +'<td><div class="flex gap-1"><button class="icon-btn" data-action="editTx" data-id="'+t.id+'">'+ic('edit')+'</button><button class="icon-btn danger" data-action="deleteTx" data-id="'+t.id+'">'+ic('trash')+'</button></div></td></tr>';
+    }).join(''):'<tr><td colspan="5"><div class="empty">Sin movimientos</div></td></tr>')
+    +'</tbody></table></div></div>';
+}
+
+/* ===== RESOURCES ===== */
+function viewResources(){
+  var list=S.data.resources;
+  return '<div class="page-head"><div><h2 class="page-title">Biblioteca de recursos</h2><div class="page-sub">Materiales y estrategias</div></div>'
+    +'<button class="btn btn-primary btn-sm" data-action="newRes">'+ic('plus')+' Nuevo recurso</button></div>'
+    +'<div class="grid g-2">'
+    +(list.length?list.map(function(r){
+      return '<div class="card card-tight"><div class="flex justify-between"><div><strong>'+esc(r.title)+'</strong><div class="text-xs muted">'+esc(r.type)+' · '+esc(r.area||'')+'</div></div>'
+        +'<div class="flex gap-1"><button class="icon-btn" data-action="editRes" data-id="'+r.id+'">'+ic('edit')+'</button><button class="icon-btn danger" data-action="deleteRes" data-id="'+r.id+'">'+ic('trash')+'</button></div></div>'
+        +'<div class="text-sm mt-1">'+esc(r.description||'')+'</div></div>';
+    }).join(''):'<div class="empty" style="grid-column:1/-1">Sin recursos</div>')
+    +'</div>';
+}
+
+/* ===== INVENTORY ===== */
+function viewInventory(){
+  var list=S.data.inventory;
+  return '<div class="page-head"><div><h2 class="page-title">Inventario</h2><div class="page-sub">Materiales por centro</div></div>'
+    +'<button class="btn btn-primary btn-sm" data-action="newInv">'+ic('plus')+' Nuevo item</button></div>'
+    +'<div class="card card-tight"><div class="table-wrap"><table><thead><tr><th>Item</th><th>Categoría</th><th>Cantidad</th><th>Centro</th><th></th></tr></thead><tbody>'
+    +(list.length?list.map(function(i){
+      return '<tr><td>'+esc(i.name)+'</td><td>'+esc(i.category)+'</td><td>'+i.quantity+'</td><td>'+centerBadge(i.centerId)+'</td>'
+        +'<td><div class="flex gap-1"><button class="icon-btn" data-action="editInv" data-id="'+i.id+'">'+ic('edit')+'</button><button class="icon-btn danger" data-action="deleteInv" data-id="'+i.id+'">'+ic('trash')+'</button></div></td></tr>';
+    }).join(''):'<tr><td colspan="5"><div class="empty">Sin items</div></td></tr>')
+    +'</tbody></table></div></div>';
+}
+
+/* ===== CENTERS ===== */
+function viewCenters(){
+  var list=S.data.centers;
+  return '<div class="page-head"><div><h2 class="page-title">Centros</h2><div class="page-sub">Sedes donde atiendes</div></div>'
+    +'<button class="btn btn-primary btn-sm" data-action="newCenter">'+ic('plus')+' Nuevo centro</button></div>'
+    +'<div class="grid g-2">'
+    +(list.length?list.map(function(c){
+      return '<div class="card"><div class="flex justify-between"><div><strong>'+esc(c.name)+'</strong><div class="text-xs muted">'+esc(c.address||'')+'</div></div>'
+        +'<div class="flex gap-1"><button class="icon-btn" data-action="editCenter" data-id="'+c.id+'">'+ic('edit')+'</button><button class="icon-btn danger" data-action="deleteCenter" data-id="'+c.id+'">'+ic('trash')+'</button></div></div></div>';
+    }).join(''):'<div class="empty" style="grid-column:1/-1">Sin centros</div>')
+    +'</div>';
+}
+
+/* ===== SETTINGS ===== */
+function viewSettings(){
+  return '<div class="page-head"><div><h2 class="page-title">Configuración</h2><div class="page-sub">Perfil, respaldos y datos</div></div></div>'
+    +'<div class="grid g-2">'
+      +'<div class="card"><h3 style="font-size:15px;margin-bottom:10px">Perfil profesional</h3>'
+        +'<form data-form="profile" style="display:flex;flex-direction:column;gap:10px">'
+        +'<div class="field"><label>Nombre completo</label><input name="fullName" class="input" value="'+esc(S.data.profile.fullName||'')+'"/></div>'
+        +'<div class="field"><label>Título profesional</label><input name="title" class="input" value="'+esc(S.data.profile.title||'')+'"/></div>'
+        +'<div class="field"><label>Matrícula</label><input name="license" class="input" value="'+esc(S.data.profile.license||'')+'"/></div>'
+        +'<div class="field"><label>Tasa de cambio (VES por USD)</label><input name="exchangeRate" class="input" type="number" step="0.01" value="'+esc(S.data.profile.exchangeRate||100)+'"/></div>'
+        +'<button type="submit" class="btn btn-primary">Guardar perfil</button></form></div>'
+      +'<div class="card"><h3 style="font-size:15px;margin-bottom:10px">Datos y respaldos</h3>'
+        +'<div class="text-xs muted mb-2">Toda tu información vive en este navegador. Puedes exportarla, importarla o reiniciarla.</div>'
+        +'<div style="display:flex;flex-direction:column;gap:8px">'
+        +'<button class="btn btn-outline" data-action="exportData">'+ic('download')+' Exportar todo (JSON)</button>'
+        +'<button class="btn btn-outline" data-action="importData">'+ic('upload')+' Importar desde JSON</button>'
+        +'<button class="btn btn-danger" data-action="resetData">'+ic('trash')+' Borrar todos mis datos</button>'
+        +'</div>'
+        +'<div class="divider"></div>'
+        +'<div class="text-xs"><strong>Cuenta:</strong> '+esc(S.userEmail)+'</div>'
+        +'<div class="text-xs mt-1"><strong>Registros:</strong> '+S.data.patients.length+' pacientes, '+S.data.sessions.length+' sesiones, '+S.data.transactions.length+' transacciones</div>'
+      +'</div>'
+    +'</div>';
+}
+
+/* ===== MODAL ===== */
+function renderModal(){
+  var m=S.modal;
+  return '<div class="modal-overlay" data-action="closeModal"><div class="modal'+(m.size==='sm'?' sm':'')+'" data-stop="true" onclick="event.stopPropagation()">'
+    +'<div class="modal-head"><h3 style="font-size:16px">'+esc(m.title)+'</h3><button class="icon-btn" data-action="closeModal">'+ic('x')+'</button></div>'
+    +'<div class="modal-body">'+m.body+'</div>'
+    +'<div class="modal-foot">'+(m.footer||'<button class="btn btn-outline" data-action="closeModal">Cancelar</button>')+'</div>'
+  +'</div></div>';
+}
+
+function renderConfirm(){
+  var c=S.confirm;
+  return '<div class="modal-overlay"><div class="modal sm" onclick="event.stopPropagation()">'
+    +'<div class="modal-head"><h3 style="font-size:16px">'+esc(c.title)+'</h3></div>'
+    +'<div class="modal-body"><p>'+esc(c.message)+'</p></div>'
+    +'<div class="modal-foot"><button class="btn btn-outline" data-action="cancelConfirm">Cancelar</button><button class="btn btn-danger" data-action="doConfirm">'+esc(c.confirmText||'Eliminar')+'</button></div>'
+  +'</div></div>';
+}
+
+/* ===== FORMS ===== */
+function formPatient(p){
+  p=p||{};
+  var centersOpt=S.data.centers.map(function(c){
+    var checked=(p.centerIds||[]).indexOf(c.id)>=0;
+    return '<label class="chip-check"><input type="checkbox" name="centers" value="'+esc(c.id)+'"'+(checked?' checked':'')+'/>'+esc(c.name)+'</label>';
+  }).join('');
+  return '<form data-form="patient" style="display:flex;flex-direction:column;gap:12px">'
+    +'<input type="hidden" name="id" value="'+esc(p.id||'')+'"/>'
+    +'<div class="form-grid">'
+    +'<div class="field"><label>Nombres <span style="color:var(--danger)">*</span></label><input name="firstName" class="input" value="'+esc(p.firstName||'')+'" required/></div>'
+    +'<div class="field"><label>Apellidos <span style="color:var(--danger)">*</span></label><input name="lastName" class="input" value="'+esc(p.lastName||'')+'" required/></div>'
+    +'<div class="field"><label>Fecha de nacimiento</label><input name="birthDate" class="input" type="date" value="'+esc(p.birthDate||'')+'"/></div>'
+    +'<div class="field"><label>Documento</label><input name="documentId" class="input" value="'+esc(p.documentId||'')+'"/></div>'
+    +'<div class="field span-2"><label>Institución escolar</label><input name="school" class="input" value="'+esc((p.school&&p.school.institution)||'')+'"/></div>'
+    +'<div class="field"><label>Grado</label><input name="grade" class="input" value="'+esc((p.school&&p.school.grade)||'')+'"/></div>'
+    +'<div class="field"><label>Estado</label><select name="status" class="select"><option value="Activo"'+(p.status==='Activo'?' selected':'')+'>Activo</option><option value="Egresado"'+(p.status==='Egresado'?' selected':'')+'>Egresado</option><option value="En pausa"'+(p.status==='En pausa'?' selected':'')+'>En pausa</option></select></div>'
+    +'<div class="field span-2"><label>Motivo de consulta</label><textarea name="reason" class="textarea" rows="2">'+esc((p.history&&p.history.reason)||'')+'</textarea></div>'
+    +'</div>'
+    +'<div class="field"><label>Centros</label><div class="chip-group">'+centersOpt+'</div></div>'
+    +'<div class="modal-foot" style="padding:0;border:0;background:transparent"><button type="button" class="btn btn-outline" data-action="closeModal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>'
+  +'</form>';
+}
+
+function formAppt(a){
+  a=a||{};
+  var pats=S.data.patients.map(function(p){return '<option value="'+p.id+'"'+(a.patientId===p.id?' selected':'')+'>'+esc(p.firstName+' '+p.lastName)+'</option>'}).join('');
+  var centers=S.data.centers.map(function(c){return '<option value="'+c.id+'"'+(a.centerId===c.id?' selected':'')+'>'+esc(c.name)+'</option>'}).join('');
+  var types=APT_TYPES.map(function(t){return '<option'+(a.type===t?' selected':'')+'>'+t+'</option>'}).join('');
+  var stats=APT_STATUSES.map(function(s){return '<option'+(a.status===s?' selected':'')+'>'+s+'</option>'}).join('');
+  return '<form data-form="appt" style="display:flex;flex-direction:column;gap:12px">'
+    +'<input type="hidden" name="id" value="'+esc(a.id||'')+'"/>'
+    +'<div class="form-grid">'
+    +'<div class="field"><label>Paciente <span style="color:var(--danger)">*</span></label><select name="patientId" class="select" required>'+pats+'</select></div>'
+    +'<div class="field"><label>Centro <span style="color:var(--danger)">*</span></label><select name="centerId" class="select" required>'+centers+'</select></div>'
+    +'<div class="field"><label>Fecha <span style="color:var(--danger)">*</span></label><input name="date" type="date" class="input" value="'+esc(a.date||today())+'" required/></div>'
+    +'<div class="field"><label>Hora inicio</label><input name="startTime" type="time" class="input" value="'+esc(a.startTime||'09:00')+'" required/></div>'
+    +'<div class="field"><label>Hora fin</label><input name="endTime" type="time" class="input" value="'+esc(a.endTime||'09:45')+'" required/></div>'
+    +'<div class="field"><label>Tipo</label><select name="type" class="select">'+types+'</select></div>'
+    +'<div class="field"><label>Estado</label><select name="status" class="select">'+stats+'</select></div>'
+    +'<div class="field"><label>Modalidad</label><select name="modality" class="select"><option'+(a.modality==='Presencial'?' selected':'')+'>Presencial</option><option'+(a.modality==='Online'?' selected':'')+'>Online</option><option'+(a.modality==='Mixta'?' selected':'')+'>Mixta</option></select></div>'
+    +'</div>'
+    +'<div class="field"><label>Notas</label><textarea name="notes" class="textarea" rows="2">'+esc(a.notes||'')+'</textarea></div>'
+    +'<div class="modal-foot" style="padding:0;border:0;background:transparent"><button type="button" class="btn btn-outline" data-action="closeModal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>'
+  +'</form>';
+}
+
+function formSession(s){
+  s=s||{};
+  var pats=S.data.patients.map(function(p){return '<option value="'+p.id+'"'+(s.patientId===p.id?' selected':'')+'>'+esc(p.firstName+' '+p.lastName)+'</option>'}).join('');
+  return '<form data-form="session" style="display:flex;flex-direction:column;gap:12px">'
+    +'<input type="hidden" name="id" value="'+esc(s.id||'')+'"/>'
+    +'<div class="form-grid">'
+    +'<div class="field"><label>Paciente <span style="color:var(--danger)">*</span></label><select name="patientId" class="select" required>'+pats+'</select></div>'
+    +'<div class="field"><label>Fecha <span style="color:var(--danger)">*</span></label><input name="date" type="date" class="input" value="'+esc(s.date||today())+'" required/></div>'
+    +'<div class="field"><label>Número de sesión</label><input name="sessionNumber" type="number" class="input" value="'+esc(s.sessionNumber||1)+'" required/></div>'
+    +'<div class="field"><label>Duración (min)</label><input name="duration" type="number" class="input" value="'+esc(s.duration||45)+'"/></div>'
+    +'</div>'
+    +'<div class="field"><label>Objetivo general</label><textarea name="generalObjective" class="textarea" rows="2">'+esc(s.generalObjective||'')+'</textarea></div>'
+    +'<div class="field"><label>Actividades</label><textarea name="activities" class="textarea" rows="2">'+esc(s.activities||'')+'</textarea></div>'
+    +'<div class="field"><label>Progreso</label><textarea name="progress" class="textarea" rows="2">'+esc(s.progress||'')+'</textarea></div>'
+    +'<div class="field"><label>Dificultades</label><textarea name="difficulties" class="textarea" rows="2">'+esc(s.difficulties||'')+'</textarea></div>'
+    +'<div class="modal-foot" style="padding:0;border:0;background:transparent"><button type="button" class="btn btn-outline" data-action="closeModal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>'
+  +'</form>';
+}
+
+function formEval(e){
+  e=e||{};
+  var pats=S.data.patients.map(function(p){return '<option value="'+p.id+'"'+(e.patientId===p.id?' selected':'')+'>'+esc(p.firstName+' '+p.lastName)+'</option>'}).join('');
+  var ins=S.data.instruments.map(function(i){return '<option value="'+i.id+'"'+(e.instrumentId===i.id?' selected':'')+'>'+esc(i.name)+'</option>'}).join('');
+  return '<form data-form="eval" style="display:flex;flex-direction:column;gap:12px">'
+    +'<input type="hidden" name="id" value="'+esc(e.id||'')+'"/>'
+    +'<div class="form-grid">'
+    +'<div class="field"><label>Paciente</label><select name="patientId" class="select" required>'+pats+'</select></div>'
+    +'<div class="field"><label>Instrumento</label><select name="instrumentId" class="select">'+ins+'</select></div>'
+    +'<div class="field"><label>Fecha</label><input name="date" type="date" class="input" value="'+esc(e.date||today())+'" required/></div>'
+    +'<div class="field"><label>Estado</label><select name="reviewStatus" class="select"><option'+(e.reviewStatus==='Pendiente'?' selected':'')+'>Pendiente</option><option'+(e.reviewStatus==='Revisada'?' selected':'')+'>Revisada</option></select></div>'
+    +'</div>'
+    +'<div class="field"><label>Interpretación</label><textarea name="interpretation" class="textarea" rows="3">'+esc(e.interpretation||'')+'</textarea></div>'
+    +'<div class="modal-foot" style="padding:0;border:0;background:transparent"><button type="button" class="btn btn-outline" data-action="closeModal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>'
+  +'</form>';
+}
+
+function formReport(r){
+  r=r||{};
+  var pats=S.data.patients.map(function(p){return '<option value="'+p.id+'"'+(r.patientId===p.id?' selected':'')+'>'+esc(p.firstName+' '+p.lastName)+'</option>'}).join('');
+  var tpls=REPORT_TEMPLATES.map(function(t){return '<option value="'+t.id+'"'+(r.templateId===t.id?' selected':'')+'>'+esc(t.name)+'</option>'}).join('');
+  return '<form data-form="report" style="display:flex;flex-direction:column;gap:12px">'
+    +'<input type="hidden" name="id" value="'+esc(r.id||'')+'"/>'
+    +'<div class="form-grid">'
+    +'<div class="field"><label>Paciente</label><select name="patientId" class="select" required>'+pats+'</select></div>'
+    +'<div class="field"><label>Plantilla</label><select name="templateId" class="select">'+tpls+'</select></div>'
+    +'</div>'
+    +'<div class="field"><label>Título</label><input name="title" class="input" value="'+esc(r.title||'')+'" required/></div>'
+    +'<div class="field"><label>Contenido</label><textarea name="content" class="textarea" rows="8">'+esc(r.content||'')+'</textarea></div>'
+    +'<div class="modal-foot" style="padding:0;border:0;background:transparent"><button type="button" class="btn btn-outline" data-action="closeModal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>'
+  +'</form>';
+}
+
+function formPkg(k){
+  k=k||{};
+  var pats=S.data.patients.map(function(p){return '<option value="'+p.id+'"'+(k.patientId===p.id?' selected':'')+'>'+esc(p.firstName+' '+p.lastName)+'</option>'}).join('');
+  var centers=S.data.centers.map(function(c){return '<option value="'+c.id+'"'+(k.centerId===c.id?' selected':'')+'>'+esc(c.name)+'</option>'}).join('');
+  return '<form data-form="pkg" style="display:flex;flex-direction:column;gap:12px">'
+    +'<input type="hidden" name="id" value="'+esc(k.id||'')+'"/>'
+    +'<div class="form-grid">'
+    +'<div class="field"><label>Paciente</label><select name="patientId" class="select" required>'+pats+'</select></div>'
+    +'<div class="field"><label>Centro</label><select name="centerId" class="select">'+centers+'</select></div>'
+    +'<div class="field span-2"><label>Nombre del paquete</label><input name="name" class="input" value="'+esc(k.name||'')+'" required/></div>'
+    +'<div class="field"><label>Sesiones</label><input name="sessionCount" type="number" class="input" value="'+esc(k.sessionCount||4)+'" required/></div>'
+    +'<div class="field"><label>Precio</label><input name="price" type="number" step="0.01" class="input" value="'+esc(k.price||0)+'" required/></div>'
+    +'<div class="field"><label>Moneda</label><select name="currency" class="select"><option value="USD"'+(k.currency==='USD'?' selected':'')+'>USD</option><option value="VES"'+(k.currency==='VES'?' selected':'')+'>VES</option></select></div>'
+    +'<div class="field"><label>Estado</label><select name="status" class="select"><option'+(k.status==='Activo'?' selected':'')+'>Activo</option><option'+(k.status==='Cerrado'?' selected':'')+'>Cerrado</option><option'+(k.status==='Cancelado'?' selected':'')+'>Cancelado</option></select></div>'
+    +'</div>'
+    +'<div class="modal-foot" style="padding:0;border:0;background:transparent"><button type="button" class="btn btn-outline" data-action="closeModal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>'
+  +'</form>';
+}
+
+function formTx(t){
+  t=t||{};
+  var centers=S.data.centers.map(function(c){return '<option value="'+c.id+'"'+(t.centerId===c.id?' selected':'')+'>'+esc(c.name)+'</option>'}).join('');
+  return '<form data-form="tx" style="display:flex;flex-direction:column;gap:12px">'
+    +'<input type="hidden" name="id" value="'+esc(t.id||'')+'"/>'
+    +'<div class="form-grid">'
+    +'<div class="field"><label>Centro</label><select name="centerId" class="select">'+centers+'</select></div>'
+    +'<div class="field"><label>Fecha</label><input name="date" type="date" class="input" value="'+esc(t.date||today())+'" required/></div>'
+    +'<div class="field"><label>Tipo</label><select name="type" class="select"><option'+(t.type==='Ingreso'?' selected':'')+'>Ingreso</option><option'+(t.type==='Gasto'?' selected':'')+'>Gasto</option></select></div>'
+    +'<div class="field"><label>Categoría</label><select name="category" class="select">'+(INC_CATS.concat(EXP_CATS).map(function(c){return '<option'+(t.category===c?' selected':'')+'>'+c+'</option>'}).join(''))+'</select></div>'
+    +'<div class="field"><label>Monto</label><input name="amount" type="number" step="0.01" class="input" value="'+esc(t.amount||0)+'" required/></div>'
+    +'<div class="field"><label>Moneda</label><select name="currency" class="select"><option value="USD"'+(t.currency==='USD'?' selected':'')+'>USD</option><option value="VES"'+(t.currency==='VES'?' selected':'')+'>VES</option></select></div>'
+    +'<div class="field span-2"><label>Descripción</label><input name="description" class="input" value="'+esc(t.description||'')+'" required/></div>'
+    +'</div>'
+    +'<div class="modal-foot" style="padding:0;border:0;background:transparent"><button type="button" class="btn btn-outline" data-action="closeModal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>'
+  +'</form>';
+}
+
+function formRes(r){
+  r=r||{};
+  return '<form data-form="res" style="display:flex;flex-direction:column;gap:12px">'
+    +'<input type="hidden" name="id" value="'+esc(r.id||'')+'"/>'
+    +'<div class="form-grid">'
+    +'<div class="field span-2"><label>Título</label><input name="title" class="input" value="'+esc(r.title||'')+'" required/></div>'
+    +'<div class="field"><label>Tipo</label><select name="type" class="select">'+RES_TYPES.map(function(t){return '<option'+(r.type===t?' selected':'')+'>'+t+'</option>'}).join('')+'</select></div>'
+    +'<div class="field"><label>Área</label><input name="area" class="input" value="'+esc(r.area||'')+'"/></div>'
+    +'<div class="field span-2"><label>Descripción</label><textarea name="description" class="textarea" rows="3">'+esc(r.description||'')+'</textarea></div>'
+    +'</div>'
+    +'<div class="modal-foot" style="padding:0;border:0;background:transparent"><button type="button" class="btn btn-outline" data-action="closeModal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>'
+  +'</form>';
+}
+
+function formInv(i){
+  i=i||{};
+  var centers=S.data.centers.map(function(c){return '<option value="'+c.id+'"'+(i.centerId===c.id?' selected':'')+'>'+esc(c.name)+'</option>'}).join('');
+  return '<form data-form="inv" style="display:flex;flex-direction:column;gap:12px">'
+    +'<input type="hidden" name="id" value="'+esc(i.id||'')+'"/>'
+    +'<div class="form-grid">'
+    +'<div class="field span-2"><label>Nombre</label><input name="name" class="input" value="'+esc(i.name||'')+'" required/></div>'
+    +'<div class="field"><label>Categoría</label><input name="category" class="input" value="'+esc(i.category||'')+'"/></div>'
+    +'<div class="field"><label>Cantidad</label><input name="quantity" type="number" class="input" value="'+esc(i.quantity||1)+'"/></div>'
+    +'<div class="field span-2"><label>Centro</label><select name="centerId" class="select">'+centers+'</select></div>'
+    +'</div>'
+    +'<div class="modal-foot" style="padding:0;border:0;background:transparent"><button type="button" class="btn btn-outline" data-action="closeModal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>'
+  +'</form>';
+}
+
+function formCenter(c){
+  c=c||{};
+  return '<form data-form="center" style="display:flex;flex-direction:column;gap:12px">'
+    +'<input type="hidden" name="id" value="'+esc(c.id||'')+'"/>'
+    +'<div class="form-grid">'
+    +'<div class="field span-2"><label>Nombre <span style="color:var(--danger)">*</span></label><input name="name" class="input" value="'+esc(c.name||'')+'" required/></div>'
+    +'<div class="field span-2"><label>Dirección</label><input name="address" class="input" value="'+esc(c.address||'')+'"/></div>'
+    +'<div class="field"><label>Teléfono</label><input name="phone" class="input" value="'+esc(c.phone||'')+'"/></div>'
+    +'<div class="field"><label>Correo</label><input name="email" type="email" class="input" value="'+esc(c.email||'')+'"/></div>'
+    +'</div>'
+    +'<div class="modal-foot" style="padding:0;border:0;background:transparent"><button type="button" class="btn btn-outline" data-action="closeModal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>'
+  +'</form>';
+}
+
+/* ===== ACTIONS ===== */
+function openModal(title,body,footer,size){
+  S.modal={title:title,body:body,footer:footer,size:size||'md'};
+  render();
+}
+function closeModal(){S.modal=null;render()}
+function askConfirm(title,message,onConfirm,confirmText){
+  S.confirm={title:title,message:message,onConfirm:onConfirm,confirmText:confirmText||'Eliminar'};
+  render();
+}
+
+/* ===== EVENTS ===== */
+function bindEvents(){
+  document.querySelectorAll('[data-action]').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var a=this.dataset.action,id=this.dataset.id,val=this.dataset.val;
+      handleAction(a,id,val,e);
+    });
+  });
+  document.querySelectorAll('[data-form]').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      handleForm(this.dataset.form,new FormData(this));
+    });
+  });
+  var cf=document.querySelector('[data-action="centerFilter"]');
+  if(cf)cf.addEventListener('change',function(){S.centerFilter=this.value;render()});
+  var ps=document.getElementById('patientSearch');
+  if(ps)ps.addEventListener('input',function(){S.patientSearch=this.value;clearTimeout(window._psT);window._psT=setTimeout(render,300)});
+  var pt=document.getElementById('patientStatus');
+  if(pt)pt.addEventListener('change',function(){S.patientStatus=this.value;render()});
+}
+
+function handleAction(a,id,val,e){
+  switch(a){
+    case 'authTab':S.authTab=val;S.authError='';render();break;
+    case 'logout':
+      askConfirm('Cerrar sesión','¿Deseas cerrar sesión? Tus datos permanecen guardados.',function(){
+        clearSession();S.userEmail=null;S.data=emptyData();S.nav='dashboard';S.patientId=null;render();
+      },'Cerrar sesión');
+      break;
+    case 'openDrawer':S.drawerOpen=true;render();break;
+    case 'closeDrawer':S.drawerOpen=false;render();break;
+    case 'nav':S.nav=val;S.patientId=null;S.drawerOpen=false;render();break;
+    case 'patientTab':S.patientTab=val;render();break;
+    case 'backPatients':S.patientId=null;render();break;
+    case 'openPatient':S.patientId=id;S.patientTab='resumen';S.nav='patients';render();break;
+    case 'newPatient':openModal('Nuevo paciente',formPatient(null),null,'lg');break;
+    case 'editPatient':{
+      var p=S.data.patients.find(function(x){return x.id===id});
+      if(p)openModal('Editar paciente',formPatient(p),null,'lg');
+      break;
+    }
+    case 'deletePatient':
+      askConfirm('Eliminar paciente','¿Borrar este paciente y todos sus registros asociados? Esta acción no se puede deshacer.',function(){
+        S.data.patients=S.data.patients.filter(function(x){return x.id!==id});
+        S.data.guardians=S.data.guardians.filter(function(x){return x.patientId!==id});
+        S.data.appointments=S.data.appointments.filter(function(x){return x.patientId!==id});
+        S.data.sessions=S.data.sessions.filter(function(x){return x.patientId!==id});
+        S.data.evaluations=S.data.evaluations.filter(function(x){return x.patientId!==id});
+        S.data.reports=S.data.reports.filter(function(x){return x.patientId!==id});
+        S.data.packages=S.data.packages.filter(function(x){return x.patientId!==id});
+        S.data.objectives=S.data.objectives.filter(function(x){return x.patientId!==id});
+        S.patientId=null;
+        audit('DELETE','Paciente',id);
+        toast('Paciente eliminado');
+        render();
+      });
+      break;
+    case 'newAppt':openModal('Nueva cita',formAppt(null),null,'md');break;
+    case 'editAppt':{
+      var ap=S.data.appointments.find(function(x){return x.id===id});
+      if(ap)openModal('Editar cita',formAppt(ap),null,'md');
+      break;
+    }
+    case 'newSession':openModal('Nueva sesión',formSession({patientId:id}),null,'md');break;
+    case 'editSession':{
+      var s=S.data.sessions.find(function(x){return x.id===id});
+      if(s)openModal('Editar sesión',formSession(s),null,'md');
+      break;
+    }
+    case 'deleteSession':
+      askConfirm('Eliminar sesión','¿Eliminar esta sesión?',function(){
+        S.data.sessions=S.data.sessions.filter(function(x){return x.id!==id});
+        S.data.packageConsumptions=S.data.packageConsumptions.filter(function(x){return x.sessionId!==id});
+        audit('DELETE','Sesión',id);toast('Sesión eliminada');render();
+      });
+      break;
+    case 'newEval':openModal('Nueva evaluación',formEval({patientId:id}),null,'md');break;
+    case 'editEval':{
+      var ev=S.data.evaluations.find(function(x){return x.id===id});
+      if(ev)openModal('Editar evaluación',formEval(ev),null,'md');
+      break;
+    }
+    case 'deleteEval':
+      askConfirm('Eliminar evaluación','¿Eliminar esta evaluación?',function(){
+        S.data.evaluations=S.data.evaluations.filter(function(x){return x.id!==id});
+        audit('DELETE','Evaluación',id);toast('Evaluación eliminada');render();
+      });
+      break;
+    case 'newReport':openModal('Nuevo informe',formReport({patientId:id}),null,'lg');break;
+    case 'editReport':{
+      var r=S.data.reports.find(function(x){return x.id===id});
+      if(r)openModal('Editar informe',formReport(r),null,'lg');
+      break;
+    }
+    case 'deleteReport':
+      askConfirm('Eliminar informe','¿Eliminar este informe?',function(){
+        S.data.reports=S.data.reports.filter(function(x){return x.id!==id});
+        audit('DELETE','Informe',id);toast('Informe eliminado');render();
+      });
+      break;
+    case 'newPkg':openModal('Nuevo paquete',formPkg({patientId:id}),null,'md');break;
+    case 'editPkg':{
+      var k=S.data.packages.find(function(x){return x.id===id});
+      if(k)openModal('Editar paquete',formPkg(k),null,'md');
+      break;
+    }
+    case 'deletePkg':
+      askConfirm('Eliminar paquete','¿Eliminar este paquete?',function(){
+        S.data.packages=S.data.packages.filter(function(x){return x.id!==id});
+        S.data.packagePayments=S.data.packagePayments.filter(function(x){return x.packageId!==id});
+        S.data.packageConsumptions=S.data.packageConsumptions.filter(function(x){return x.packageId!==id});
+        audit('DELETE','Paquete',id);toast('Paquete eliminado');render();
+      });
+      break;
+    case 'newTx':openModal('Nuevo movimiento',formTx(null),null,'md');break;
+    case 'editTx':{
+      var t=S.data.transactions.find(function(x){return x.id===id});
+      if(t)openModal('Editar movimiento',formTx(t),null,'md');
+      break;
+    }
+    case 'deleteTx':
+      askConfirm('Eliminar movimiento','¿Eliminar esta transacción?',function(){
+        S.data.transactions=S.data.transactions.filter(function(x){return x.id!==id});
+        audit('DELETE','Transacción',id);toast('Transacción eliminada');render();
+      });
+      break;
+    case 'newRes':openModal('Nuevo recurso',formRes(null),null,'md');break;
+    case 'editRes':{
+      var re=S.data.resources.find(function(x){return x.id===id});
+      if(re)openModal('Editar recurso',formRes(re),null,'md');
+      break;
+    }
+    case 'deleteRes':
+      askConfirm('Eliminar recurso','¿Eliminar este recurso?',function(){
+        S.data.resources=S.data.resources.filter(function(x){return x.id!==id});
+        audit('DELETE','Recurso',id);toast('Recurso eliminado');render();
+      });
+      break;
+    case 'newInv':openModal('Nuevo item',formInv(null),null,'md');break;
+    case 'editInv':{
+      var inv=S.data.inventory.find(function(x){return x.id===id});
+      if(inv)openModal('Editar item',formInv(inv),null,'md');
+      break;
+    }
+    case 'deleteInv':
+      askConfirm('Eliminar item','¿Eliminar este item del inventario?',function(){
+        S.data.inventory=S.data.inventory.filter(function(x){return x.id!==id});
+        audit('DELETE','Inventario',id);toast('Item eliminado');render();
+      });
+      break;
+    case 'newCenter':openModal('Nuevo centro',formCenter(null),null,'md');break;
+    case 'editCenter':{
+      var c=S.data.centers.find(function(x){return x.id===id});
+      if(c)openModal('Editar centro',formCenter(c),null,'md');
+      break;
+    }
+    case 'deleteCenter':
+      askConfirm('Eliminar centro','¿Eliminar este centro?',function(){
+        S.data.centers=S.data.centers.filter(function(x){return x.id!==id});
+        audit('DELETE','Centro',id);toast('Centro eliminado');render();
+      });
+      break;
+    case 'shiftAgenda':S.agendaDate=shiftDate(S.agendaDate,parseInt(val));render();break;
+    case 'todayAgenda':S.agendaDate=today();render();break;
+    case 'closeModal':closeModal();break;
+    case 'cancelConfirm':S.confirm=null;render();break;
+    case 'doConfirm':{
+      var cb=S.confirm.onConfirm;
+      S.confirm=null;
+      if(cb)cb();
+      break;
+    }
+    case 'exportData':{
+      var data={_meta:{app:'NeuroGest',version:1,exportedAt:new Date().toISOString(),user:S.userEmail},data:S.data};
+      downloadFile('neurogest_backup_'+S.userEmail+'_'+today()+'.json',JSON.stringify(data,null,2),'application/json');
+      toast('Respaldo descargado');
+      break;
+    }
+    case 'importData':{
+      var inp=document.createElement('input');inp.type='file';inp.accept='.json';
+      inp.onchange=function(){
+        var f=inp.files[0];if(!f)return;
+        var rd=new FileReader();
+        rd.onload=function(){
+          try{
+            var j=JSON.parse(rd.result);
+            if(!j.data)throw new Error('Formato inválido');
+            askConfirm('Importar respaldo','Esto reemplazará todos tus datos actuales. ¿Continuar?',function(){
+              S.data=j.data;persist();toast('Datos importados');render();
+            },'Importar');
+          }catch(e){toast('Archivo inválido: '+e.message,'error')}
+        };
+        rd.readAsText(f);
+      };
+      inp.click();
+      break;
+    }
+    case 'resetData':
+      askConfirm('Borrar todos mis datos','¿Eliminar permanentemente todos tus pacientes, sesiones, informes y transacciones? No se puede deshacer.',function(){
+        S.data=emptyData();persist();toast('Datos borrados');render();
+      },'Borrar todo');
+      break;
+  }
+}
+
+function handleForm(type,fd){
+  var g=function(k){return fd.get(k)};
+  var ga=function(k){return fd.getAll(k)};
+  var id=g('id');
+  switch(type){
+    case 'login':{
+      var email=(g('email')||'').trim().toLowerCase();
+      var pwd=g('pwd')||'';
+      if(!email||!pwd){S.authError='Completa todos los campos';render();return}
+      var users=loadUsers();
+      var user=users.find(function(u){return u.email===email});
+      if(!user){S.authError='No existe esa cuenta';render();return}
+      hashPwd(pwd).then(function(h){
+        if(h!==user.pwdHash){S.authError='Contraseña incorrecta';render();return}
+        setSession(email);
+        S.userEmail=email;
+        S.data=loadData(email);
+        S.authError='';
+        toast('Bienvenido de nuevo');
+        render();
+      });
+      break;
+    }
+    case 'register':{
+      var email2=(g('email')||'').trim().toLowerCase();
+      var pwd2=g('pwd')||'';
+      var pwd2b=g('pwd2')||'';
+      if(!email2||!pwd2){S.authError='Completa todos los campos';render();return}
+      if(pwd2!==pwd2b){S.authError='Las contraseñas no coinciden';render();return}
+      if(pwd2.length<4){S.authError='Contraseña demasiado corta';render();return}
+      var users2=loadUsers();
+      if(users2.find(function(u){return u.email===email2})){S.authError='Ese correo ya está registrado';render();return}
+      hashPwd(pwd2).then(function(h){
+        users2.push({email:email2,pwdHash:h,createdAt:new Date().toISOString()});
+        saveUsers(users2);
+        setSession(email2);
+        S.userEmail=email2;
+        S.data=emptyData();
+        S.data.profile.fullName=email2.split('@')[0];
+        S.data.profile.timezone='America/Caracas';
+        S.data.profile.exchangeRate=100;
+        S.data.profile.defaultDuration=45;
+        persist();
+        toast('Cuenta creada');
+        render();
+      });
+      break;
+    }
+    case 'patient':{
+      var p={
+        id:id||genId('pat'),
+        firstName:g('firstName'),
+        lastName:g('lastName'),
+        birthDate:g('birthDate'),
+        documentId:g('documentId'),
+        school:{institution:g('school'),grade:g('grade')},
+        status:g('status'),
+        centerIds:ga('centers'),
+        archived:false,
+        history:{reason:g('reason')},
+        admissionDate:today(),
+        communications:[]
+      };
+      if(id){
+        var idx=S.data.patients.findIndex(function(x){return x.id===id});
+        if(idx>=0)S.data.patients[idx]=Object.assign({},S.data.patients[idx],p);
+        audit('UPDATE','Paciente',p.firstName+' '+p.lastName);
+        toast('Paciente actualizado');
+      }else{
+        S.data.patients.push(p);
+        audit('CREATE','Paciente',p.firstName+' '+p.lastName);
+        toast('Paciente creado');
+      }
+      persist();closeModal();
+      break;
+    }
+    case 'appt':{
+      var cand={patientId:g('patientId'),centerId:g('centerId'),date:g('date'),startTime:g('startTime'),endTime:g('endTime'),type:g('type'),status:g('status'),modality:g('modality'),notes:g('notes')};
+      var cf=detectConflict(cand,S.data.appointments,id);
+      if(cf){toast(cf.message,'error');return}
+      if(id){
+        var idx2=S.data.appointments.findIndex(function(x){return x.id===id});
+        if(idx2>=0)S.data.appointments[idx2]=Object.assign({},S.data.appointments[idx2],cand);
+        toast('Cita actualizada');
+      }else{
+        cand.id=genId('apt');
+        S.data.appointments.push(cand);
+        toast('Cita creada');
+      }
+      persist();closeModal();
+      break;
+    }
+    case 'session':{
+      var s={
+        id:id||genId('ses'),
+        patientId:g('patientId'),
+        centerId:g('centerId')||null,
+        date:g('date'),
+        sessionNumber:parseInt(g('sessionNumber'))||1,
+        duration:parseInt(g('duration'))||45,
+        generalObjective:g('generalObjective'),
+        activities:g('activities'),
+        progress:g('progress'),
+        difficulties:g('difficulties')
+      };
+      if(id){
+        var idx3=S.data.sessions.findIndex(function(x){return x.id===id});
+        if(idx3>=0)S.data.sessions[idx3]=Object.assign({},S.data.sessions[idx3],s);
+        toast('Sesión actualizada');
+      }else{
+        S.data.sessions.push(s);
+        toast('Sesión registrada');
+      }
+      persist();closeModal();
+      break;
+    }
+    case 'eval':{
+      var e={
+        id:id||genId('ev'),
+        patientId:g('patientId'),
+        instrumentId:g('instrumentId'),
+        date:g('date'),
+        reviewStatus:g('reviewStatus'),
+        interpretation:g('interpretation'),
+        results:[]
+      };
+      if(id){
+        var idx4=S.data.evaluations.findIndex(function(x){return x.id===id});
+        if(idx4>=0)S.data.evaluations[idx4]=Object.assign({},S.data.evaluations[idx4],e);
+        toast('Evaluación actualizada');
+      }else{
+        S.data.evaluations.push(e);
+        toast('Evaluación registrada');
+      }
+      persist();closeModal();
+      break;
+    }
+    case 'report':{
+      var r={
+        id:id||genId('rep'),
+        patientId:g('patientId'),
+        templateId:g('templateId'),
+        title:g('title'),
+        content:g('content'),
+        updatedAt:today(),
+        version:id?((S.data.reports.find(function(x){return x.id===id})||{}).version||1)+1:1
+      };
+      if(id){
+        var idx5=S.data.reports.findIndex(function(x){return x.id===id});
+        if(idx5>=0)S.data.reports[idx5]=Object.assign({},S.data.reports[idx5],r);
+        toast('Informe actualizado');
+      }else{
+        S.data.reports.push(r);
+        toast('Informe creado');
+      }
+      persist();closeModal();
+      break;
+    }
+    case 'pkg':{
+      var k={
+        id:id||genId('pkg'),
+        patientId:g('patientId'),
+        centerId:g('centerId'),
+        name:g('name'),
+        sessionCount:parseInt(g('sessionCount'))||1,
+        price:parseFloat(g('price'))||0,
+        currency:g('currency'),
+        status:g('status'),
+        purchaseDate:today()
+      };
+      if(id){
+        var idx6=S.data.packages.findIndex(function(x){return x.id===id});
+        if(idx6>=0)S.data.packages[idx6]=Object.assign({},S.data.packages[idx6],k);
+        toast('Paquete actualizado');
+      }else{
+        S.data.packages.push(k);
+        toast('Paquete creado');
+      }
+      persist();closeModal();
+      break;
+    }
+    case 'tx':{
+      var t={
+        id:id||genId('tx'),
+        centerId:g('centerId'),
+        date:g('date'),
+        type:g('type'),
+        category:g('category'),
+        description:g('description'),
+        amount:parseFloat(g('amount'))||0,
+        currency:g('currency')
+      };
+      if(id){
+        var idx7=S.data.transactions.findIndex(function(x){return x.id===id});
+        if(idx7>=0)S.data.transactions[idx7]=Object.assign({},S.data.transactions[idx7],t);
+        toast('Movimiento actualizado');
+      }else{
+        S.data.transactions.push(t);
+        toast('Movimiento creado');
+      }
+      persist();closeModal();
+      break;
+    }
+    case 'res':{
+      var re={id:id||genId('res'),title:g('title'),type:g('type'),area:g('area'),description:g('description')};
+      if(id){
+        var idx8=S.data.resources.findIndex(function(x){return x.id===id});
+        if(idx8>=0)S.data.resources[idx8]=Object.assign({},S.data.resources[idx8],re);
+        toast('Recurso actualizado');
+      }else{
+        S.data.resources.push(re);
+        toast('Recurso creado');
+      }
+      persist();closeModal();
+      break;
+    }
+    case 'inv':{
+      var inv={id:id||genId('inv'),name:g('name'),category:g('category'),quantity:parseInt(g('quantity'))||0,centerId:g('centerId')};
+      if(id){
+        var idx9=S.data.inventory.findIndex(function(x){return x.id===id});
+        if(idx9>=0)S.data.inventory[idx9]=Object.assign({},S.data.inventory[idx9],inv);
+        toast('Item actualizado');
+      }else{
+        S.data.inventory.push(inv);
+        toast('Item creado');
+      }
+      persist();closeModal();
+      break;
+    }
+    case 'center':{
+      var colors=['#57349A','#35A879','#8062C5','#E5A44D','#D75C67'];
+      var c={
+        id:id||genId('center'),
+        name:g('name'),
+        address:g('address'),
+        phone:g('phone'),
+        email:g('email'),
+        color:colors[S.data.centers.length%colors.length],
+        bg:'#EDE7F8'
+      };
+      if(id){
+        var idxA=S.data.centers.findIndex(function(x){return x.id===id});
+        if(idxA>=0)S.data.centers[idxA]=Object.assign({},S.data.centers[idxA],c);
+        toast('Centro actualizado');
+      }else{
+        S.data.centers.push(c);
+        toast('Centro creado');
+      }
+      persist();closeModal();
+      break;
+    }
+    case 'profile':{
+      S.data.profile.fullName=g('fullName');
+      S.data.profile.title=g('title');
+      S.data.profile.license=g('license');
+      S.data.profile.exchangeRate=parseFloat(g('exchangeRate'))||100;
+      persist();toast('Perfil guardado');render();
+      break;
+    }
+  }
+}
+
+/* ===== INIT ===== */
+function init(){
+  var sess=getSession();
+  if(sess){
+    var users=loadUsers();
+    if(users.find(function(u){return u.email===sess})){
+      S.userEmail=sess;
+      S.data=loadData(sess);
+    }else{clearSession()}
+  }
+  render();
+}
+init();
+
+})();
+</script>
+</body>
+</html>
